@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `87aa38fd1e84688d9e766e1ef4aecf88d548cc25`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `592861b235d84960c22d506e6070068af42423ba`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为K 生态库目录注册表加载器，校验正整数库 ID 与状态码并严禁同名/同 ID 重复登记覆盖已有条目。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 4 个，为假的有 12 个。
 - 输入边界为不重复/重复库 ID、非法状态与活跃数统计共 16 组目录加载验证。
-- 契约文件 SHA-256 为 `89f494e28c42be6a3ba0fa0afc6a4c50cd1960b28e8df29c2e2de8c90e7faa29`。
+- 契约文件 SHA-256 为 `4fc5aef7fe46fb9a139c1cbad3542964399f99bf4f0ff3d0d7a6e0eaac2d8a8a`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if core::has_id(seen[..], scnt, ids[i]) {` 改为 `        if false {` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if ecosystem_catalog_core::has_id(seen[..], scnt, ids[i]) {` 改为 `        if false {` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

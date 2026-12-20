@@ -1,6 +1,6 @@
 # k-ecosystem-catalog
 
-K1981 · 库目录模型 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1981 · 库目录模型 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 K 生态库目录注册表加载器，校验正整数库 ID 与状态码并严禁同名/同 ID 重复登记覆盖已有条目。
 
@@ -11,7 +11,7 @@ K 生态库目录注册表加载器，校验正整数库 ID 与状态码并严�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ecosystem_catalog;`：
 
 ```sh
-k add kense-labs/k-ecosystem-catalog --version "^0.1.0"
+k add kense-labs/k-ecosystem-catalog --version "^0.1.1"
 k lock
 k audit
 ```
