@@ -1,4 +1,4 @@
-namespace core;
+namespace ecosystem_catalog_core;
 
 import std;
 

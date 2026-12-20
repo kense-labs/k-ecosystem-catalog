@@ -1,7 +1,7 @@
 namespace ecosystem_catalog;
 
 import std;
-import .internal.core;
+import .internal.ecosystem_catalog_core;
 
 struct CatalogReport {
     ok:             bool = false,
@@ -29,7 +29,7 @@ fn load_entries(ids: const i64[:], states: const i64[:], n: i64) -> CatalogRepor
         if ids[i] <= 0 || (states[i] != 1 && states[i] != 2) {
             return CatalogReport { ok: false, rc: 2, .. };
         }
-        if core::has_id(seen[..], scnt, ids[i]) {
+        if ecosystem_catalog_core::has_id(seen[..], scnt, ids[i]) {
             return CatalogReport { ok: false, rc: 3, .. };
         }
         seen[scnt] = ids[i];
