@@ -10,14 +10,14 @@ struct CatalogReport {
     active_entries: i64  = 0,
 }
 
-fn catalog_diagnostic(rc: i64) -> const u8[:] {
+inline fn catalog_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_catalog_input"; }
     if rc == 2 { return "invalid_library_id_or_status"; }
     return "duplicate_catalog_library_id";
 }
 
-fn load_entries(ids: const i64[:], states: const i64[:], n: i64) -> CatalogReport {
+inline fn load_entries(ids: const i64[:], states: const i64[:], n: i64) -> CatalogReport {
     // states: 1=active, 2=deprecated
     if n <= 0 || n > 16 || n > ids.len || n > states.len {
         return CatalogReport { ok: false, rc: 1, .. };
